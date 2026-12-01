@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#8b1728">
+<title>Calendarul meu Advent 🎄</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: #fff;
+  background:
+    radial-gradient(circle at top, #286044, transparent 55%),
+    linear-gradient(160deg, #102d25, #071b19);
+  text-align: center;
+  padding: 22px 12px 40px;
+}
+
+h1 {
+  font-size: clamp(27px, 7vw, 42px);
+  margin: 12px 0;
+}
+
+.subtitle {
+  color: #f5dfb0;
+  margin-bottom: 12px;
+}
+
+#progress {
+  margin: 18px auto;
+  font-size: 15px;
+  color: #ffe6ad;
+}
+
+.grid {
+  width: min(100%, 650px);
+  margin: 24px auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.door {
+  min-height: 105px;
+  border: 2px solid #e8c77d;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #bd3441, #791827);
+  color: white;
+  font-size: 27px;
+  font-weight: bold;
+  box-shadow: 0 5px 12px #0005;
+  cursor: pointer;
+  transition: transform .15s, opacity .15s;
+  padding: 8px 3px;
+}
+
+.door small {
+  display: block;
+  font-size: 11px;
+  margin-top: 7px;
+  font-weight: normal;
+}
+
+.door:active {
+  transform: scale(.96);
+}
+
+.door.locked {
+  background: linear-gradient(145deg, #555, #333);
+  border-color: #888;
+  opacity: .7;
+  cursor: not-allowed;
+}
+
+.door.opened {
+  background: linear-gradient(145deg, #d5a63d, #987025);
+  color: #241a08;
+}
+
+#giftBox {
+  display: none;
+  width: min(100%, 520px);
+  margin: 25px auto;
+  padding: 24px 18px;
+  border: 2px solid #f1d28d;
+  border-radius: 20px;
+  background: #fff8e9;
+  color: #422b20;
+  box-shadow: 0 8px 25px #0005;
+  animation: appear .3s ease;
+}
+
+#giftBox h2 {
+  color: #a32132;
+}
+
+#giftBox p {
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+#giftBox a {
+  display: inline-block;
+  margin: 7px 5px;
+  padding: 11px 15px;
+  border-radius: 9px;
+  background: #17613e;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+#giftBox button {
+  border: 0;
+  border-radius: 9px;
+  padding: 11px 17px;
+  margin-top: 12px;
+  background: #a32132;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+footer {
+  color: #d7d4c5;
+  font-size: 12px;
+  margin-top: 25px;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 380px) {
+  .grid { gap: 7px; }
+  .door { min-height: 82px; font-size: 23px; }
+  .door small { font-size: 10px; }
+}
+
+@media (min-width: 600px) {
+  .grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .door { min-height: 115px; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎄 Calendarul meu Advent 🎁</h1>
+<p class="subtitle">24 de zile magice până la Crăciun ❤️</p>
+<div id="progress">Cadouri deschise: 0 / 24</div>
+
+<div class="grid" id="calendar"></div>
+
+<section id="giftBox">
+  <h2 id="giftTitle"></h2>
+  <p id="giftText"></p>
+  <div id="giftLinks"></div>
+  <button onclick="closeGift()">Închide cadoul ❤️</button>
+</section>
+
+<footer>
+  Făcut cu drag și puțină magie de Crăciun ✨
+  <br>
+  Progresul se salvează pe acest dispozitiv.
+</footer>
+
+<script>
+const gifts = [
+  ["🎬 The Grinch (2018)", "Prima seară de film! Pregătește popcornul și bucură-te de The Grinch! 🍿", [["Vezi The Grinch pe FSOnline", "https://www3.fsonline.app/film/the-grinch-2018/"]]],
+
+  ["🎵 Muzică de Crăciun", "Astăzi ai misiunea să asculți melodiile tale preferate de Crăciun.", [["Playlist de Crăciun", "https://open.spotify.com/search/christmas%20music"]]],
+
+  ["🧩 Puzzle", "Relaxează-te cu un puzzle online.", [["Fă un puzzle", "https://www.jigsawplanet.com/"]]],
+
+  ["🎨 Creativitate", "Desenează un om de zăpadă, un brad sau ceva ce îți amintește de Crăciun.", [["Idei creative", "https://www.youtube.com/results?search_query=christmas+diy"]]],
+
+ ["🎅 SuperKlaus (2024)", "A doua seară de film! Continuăm magia Crăciunului cu SuperKlaus! ❤️", [["Vezi SuperKlaus pe FSOnline",           "https://www3.fsonline.app/film/superklaus-2024/"]]],
+
+  ["🎅 Moș Crăciun", "Verifică unde se află Moș Crăciun!", [["Santa Tracker", "https://santatracker.google.com/"]]],
+
+  ["🍪 Biscuiți", "Misiunea zilei: pregătește sau savurează ceva dulce.", []],
+
+  ["✨ Luminițe", "Ieși la o plimbare și admiră decorațiunile de Crăciun.", []],
+
+  ["✏️ Desen", "Desenează ceva fără să te gândești prea mult. Lasă imaginația liberă!", [["Quick Draw", "https://quickdraw.withgoogle.com/"]]],
+
+  ["🍿 Christmas Made to Order (2018)", "O nouă poveste de Crăciun te așteaptă! Pregătește ceva bun de ronțăit! 🎄", [["Vezi Christmas Made to Order pe FSOnline", "https://www3.fsonline.app/film/christmas-made-to-order-2018/"]]],
+
+  ["🎮 Joc cu prietenii", "Joacă un joc online cu cineva drag.", [["Skribbl", "https://skribbl.io/"], ["Gartic Phone", "https://garticphone.com/"]]],
+
+  ["🕹️ Pauză de jocuri", "Ai voie să te relaxezi și să te joci!", [["Jocuri", "https://poki.com/"]]],
+
+  ["☕ Ciocolată caldă", "Prepară-ți băutura preferată și savureaz-o încet.", []],
+
+  ["🎶 Colinde", "Ascultă câteva colinde și intră în atmosfera sărbătorilor.", [["Colinde", "https://www.youtube.com/results?search_query=colinde+de+craciun"]]],
+
+  ["🧸 Zi de relaxare", "Astăzi nu trebuie să faci nimic special. Odihnește-te!", []],
+
+  ["🎄 Decorațiuni", "Caută idei de decorațiuni și alege una pe care ai vrea să o încerci.", [["Inspirație", "https://www.pinterest.com/search/pins/?q=christmas%20decor"]]],
+
+  ["🧠 Quiz", "Încearcă un quiz distractiv despre Crăciun.", [["Quiz", "https://www.jetpunk.com/"]]],
+
+  ["🌍 Călătorie virtuală", "Vizitează virtual un loc pe care ai vrea să-l vezi iarna.", [["Google Earth", "https://earth.google.com/"]]],
+
+  ["🎥 Christmas Keepsake (2023)", "Un film cu atmosferă de sărbătoare și o poveste frumoasă. Vizionare plăcută! ✨", [["Vezi Christmas Keepsake pe FSOnline", "https://www3.fsonline.app/film/christmas-keepsake-2023/"]]],
+
+  ["🍬 Cutie de Chocotof!", "SURPRIZĂĂĂ! 🎁 Ai primit o cutie întreagă de Chocotof! Bucură-te de cadoul tău dulce! ❤️", []],
+
+  ["💃 Dans!", "Pune melodia ta preferată și dansează cât poți de mult!", [["Muzică", "https://open.spotify.com/search/dance%20hits"]]],
+
+  ["🎲 Jocuri de societate", "Joacă un joc cu familia sau prietenii.", [["Jocuri online", "https://poki.com/"]]],
+
+  ["❤️ Recunoștință", "Gândește-te la trei lucruri frumoase care ți s-au întâmplat anul acesta.", []],
+
+  ["🎄 Crăciun fericit!", "Ai ajuns la ultima zi! Îți doresc un Crăciun minunat, plin de iubire, bucurie și surprize! ❤️", [["Muzică de Crăciun", "https://open.spotify.com/search/christmas"]]]
+];
+
+const STORAGE_KEY = "calendar-advent-2026";
+let opened = [];
+
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  if (Array.isArray(saved)) {
+    opened = saved.filter(day =>
+      Number.isInteger(day) && day >= 1 && day <= 24
+    );
+  }
+} catch (error) {
+  opened = [];
+}
+
+function currentDay() {
+  const now = new Date();
+  const isDecember =
+    now.getFullYear() === 2026 && now.getMonth() === 11;
+
+  if (!isDecember) return 0;
+  return Math.min(now.getDate(), 24);
+}
+
+function saveProgress() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(opened));
+  } catch (error) {
+    console.warn("Progresul nu a putut fi salvat.", error);
+  }
+}
+
+function renderCalendar() {
+  const calendar = document.getElementById("calendar");
+  calendar.innerHTML = "";
+  const today = currentDay();
+
+  gifts.forEach((gift, index) => {
+    const day = index + 1;
+    const isOpened = opened.includes(day);
+    const isLocked = day > today && !isOpened;
+
+    const button = document.createElement("button");
+    button.className = "door" +
+      (isOpened ? " opened" : "") +
+      (isLocked ? " locked" : "");
+
+    button.innerHTML =
+      `${isOpened ? "🎁" : isLocked ? "🔒" : "🎄"}<small>Ziua ${day}</small>`;
+
+    button.disabled = isLocked;
+    button.addEventListener("click", () => openGift(day));
+
+    calendar.appendChild(button);
+  });
+
+  document.getElementById("progress").textContent =
+    `Cadouri deschise: ${opened.length} / 24`;
+}
+
+function openGift(day) {
+  const today = currentDay();
+
+  if (day > today || day < 1 || day > 24) return;
+
+  if (!opened.includes(day)) {
+    opened.push(day);
+    saveProgress();
+  }
+
+  const gift = gifts[day - 1];
+
+  document.getElementById("giftTitle").textContent = gift[0];
+  document.getElementById("giftText").textContent = gift[1];
+
+  const links = document.getElementById("giftLinks");
+  links.innerHTML = "";
+
+  gift[2].forEach(([label, url]) => {
+    const a = document.createElement("a");
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.textContent = label;
+    links.appendChild(a);
+  });
+
+  document.getElementById("giftBox").style.display = "block";
+
+  document.getElementById("giftBox").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+
+  renderCalendar();
+}
+
+function closeGift() {
+  document.getElementById("giftBox").style.display = "none";
+}
+
+renderCalendar();
+</script>
+
+</body>
+</html>
